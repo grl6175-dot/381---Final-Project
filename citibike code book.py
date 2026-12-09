@@ -13,7 +13,7 @@ import zipfile
 # data lives one folder above this repo (same place the notebook reads from)
 folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 
-months = ['202504', '202505', '202506']  # must overlap the weather dates
+months = ['202604', '202605', '202606']  # must overlap the weather dates
 
 def progress(blocks, block_size, total):
     if blocks % 5000 == 0:  # prints about every 40MB
