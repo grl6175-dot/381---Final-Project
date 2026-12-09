@@ -7,9 +7,10 @@ Created on Wed Dec  2 21:40:18 2026
 import pandas as pd
 
 url = ('https://www.ncei.noaa.gov/access/services/data/v1'
+    '?dataset=daily-summaries'
     '&stations=USW00094728'
-    '&startDate=2025-04-01'
-    '&endDate=2025-06-30'
+    '&startDate=2026-04-01'
+    '&endDate=2026-06-30'
     '&dataTypes=TMAX,TMIN,PRCP,SNOW'
     '&units=standard'
     '&format=csv'
