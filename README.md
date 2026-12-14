@@ -3,6 +3,7 @@ Understanding how Citi Bike ridership varies based on time, weather conditions, 
 
 
 Griffin - Data Preprocessing
+
 Our project uses publicly available Citi Bike trip data and NOAA historical weather data from April through June 2025. The original Citi Bike dataset contained approximately 13.9 million trips across multiple large CSV files. To reduce computational requirements, we used glob to locate the files, read them in chunks of 100,000 rows, and randomly sampled 1% of each chunk. A fixed random seed of 42 was used to ensure reproducibility.
 After sampling, we checked for missing values and duplicate ride IDs, converted timestamps to datetime objects, and calculated trip durations in minutes. Trips with missing essential information, duplicate ride IDs, or durations outside the valid range of 0–24 hours were removed. We also created additional variables, including date, hour, weekday, month, year, and a weekend indicator, to support further analysis and predictive modeling.
 Weather data was retrieved directly from NOAA's API using the Central Park weather station. The dataset contained 91 daily observations with no missing values. We renamed columns for readability, removed unnecessary station information, and estimated average daily temperature using the daily maximum and minimum. The weather and Citi Bike datasets were then merged by date, sorted chronologically, and exported as a single CSV file.
