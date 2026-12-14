@@ -29,11 +29,14 @@ for month in months:
         os.rename(path + '.part', path)
     zips.append(path)
 
+#set columns 
 columns = ['ride_id', 'rideable_type', 'started_at', 'ended_at', 'start_station_name', 'start_station_id', 'end_station_name', 'end_station_id','member_casual']
 
-
+#set seed to ensure that the process is repeatable
 rng = np.random.default_rng(42)
 
+
+#read through zip files and used chunks to randomly select rides
 samples = []
 total_rows = 0
 
@@ -52,22 +55,26 @@ df = pd.concat(samples, ignore_index=True)
 
 sampled_rows = len(df)
 
+#standard data preprocessing checks
 print('Original trips:', total_rows)
 print('Sampled trips:', sampled_rows)
 
 print(df.isna().sum())
 print('Duplicate ride IDs:', df['ride_id'].duplicated().sum())
 
+#converting date data type to create a new column
 for column in ['started_at', 'ended_at']:
     df[column] = pd.to_datetime(df[column], format='mixed', errors='coerce')
 
 df = df.dropna(subset=['ride_id', 'started_at', 'ended_at'])
 df = df.drop_duplicates(subset='ride_id').copy()
 
+#creating new columns
 df['duration'] = (df['ended_at'] - df['started_at']).dt.total_seconds() / 60
 
 df = df[(df['duration'] > 0) &(df['duration'] <= 1440)].copy()
 
+#converting the rest of the date data types
 df['date'] = df['started_at'].dt.normalize()
 df['hour'] = df['started_at'].dt.hour
 df['weekday'] = df['started_at'].dt.day_name()
@@ -76,14 +83,18 @@ df['month'] = df['started_at'].dt.month
 df['year'] = df['started_at'].dt.year
 df['weekend'] = (df['weekday_num'] >= 5).astype(int)
 
+#checking to ensure that removals are aligned with cleaned
 print('Cleaned trips:', len(df))
 print('Removed trips:', sampled_rows - len(df))
 
+#checking to see if the date range makes sense
 print('Earliest date:', df['date'].min())
 print('Latest date:', df['date'].max())
 
 print(df.groupby(['year', 'month']).size())
 
+#final check to see summary of the end dataframe information
 df.info()
 
+#creating a csv to merge with the weather data
 df.to_csv(folder + '/citibike_cleaned.csv', index=False)
